@@ -9,10 +9,10 @@ https://www.sciencedirect.com/science/article/pii/S0950705115002737
 
 ## Evidence so far
 
-We tried using MLSMOTE to account for the multiple labels found in our dataset. Wording revision: The idea was that MLSMOTE would use the multilabel structure when creating synthetic observations and could improve performance relative to oversampling methods that do not account for multiple labels.
+We tried using MLSMOTE to account for the multiple labels found in our dataset. The idea was that MLSMOTE would use the multilabel structure when creating synthetic observations and could improve performance relative to oversampling methods that do not account for multiple labels.
 
 
-We initially tried a version of MLSMOTE from GitHub. It did not fully align with the MLSMOTE paper by Charte et al. (2015): rather than creating separate neighbor bags for each minority label, `get_minority_instace()` grouped observations containing any tail label into one combined minority pool and then oversampled from that pool. In our comparison, standard MLSMOTE and Gaussian MLSMOTE both produced lower macro F1 and micro F1 than the baseline.
+We initially tried a version of MLSMOTE from GitHub. It did not fully align with the MLSMOTE paper by Charte et al. (2015): rather than creating separate neighbor bags for each minority label, `get_minority_instance()` grouped observations containing any tail label into one combined minority pool and then oversampled from that pool. In our comparison, standard MLSMOTE and Gaussian MLSMOTE both produced lower macro F1 and micro F1 than the baseline.
 
 We then rewrote MLSMOTE so that each minority label would have its own neighbor bag rather than sharing one combined minority pool. This implementation in [mlsmote_updated.py](MLSMOTE/mlsmote_updated.py) is more closely aligned with Charte et al.'s Algorithms 1 and 2. The adapted version generated 282 synthetic observations and reduced MeanIR from 12.6823 to 8.3767, but it still scored lower than baseline: 0.257564 macro F1 versus 0.260124, and 0.519653 micro F1 versus 0.520970.
 
