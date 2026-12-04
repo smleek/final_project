@@ -44,7 +44,7 @@ MLSMOTE is an iteration on SMOTE that was published in 2015 specifically for mul
 
 See [`evidence_and_interpretation.md`](../checkpoints/evidence_and_interpretation.md) for results and interpretation. Code is available in [`mlsmote_updated.py`](MLSMOTE/mlsmote_updated.py), [`mlsmote_gaussian_att2.ipynb`](MLSMOTE/mlsmote_gaussian_att2.ipynb), and [`mlsmote_gaussian.ipynb`](MLSMOTE/mlsmote_gaussian.ipynb).
 
-## Reproduction Instructions 
+## Reproduction Instructions - December 3, 2026
 
 See [`reproduction-draft.md`](../checkpoints/reproduction-draft.md) for a more thorough explanation of the results from our most recent experiment. 
 
