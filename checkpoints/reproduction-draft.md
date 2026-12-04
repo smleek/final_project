@@ -1,38 +1,38 @@
-### Setup 
+## Setup 
 
-#### System requirements: 
+### System requirements: 
 * Python 3.11.5
 * uv package and environment manager
 * Git
 * Jupyter-compatible notebook editor (e.g. VSCode)
 
-#### Clone repository 
+### Clone repository 
 
 ```
 git clone https://github.com/smleek/final_project.git
 cd final_project
 ```
 
-#### Set up Python environment 
+### Set up Python environment 
 
 ```
 uv python install 3.11.5
 uv sync --locked
 ```
 
-#### Input data
+### Input data
 
 Use [`cleaned_animes.csv`](cleaned_animes.csv), which is included in the repository. 
 
-### Run Commands
+## Run Commands
 
-To reproduce the primary experiment from the CLI: 
+The main code and results are contained in [`experiment.ipynb`](experiment.ipynb). To reproduce from the CLI: 
 
 ```
 uv run --with nbconvert jupyter nbconvert \
     --to notebook \
-    --execute global_gauss_sample_revised.ipynb \
-    --output global_gauss_sample_executed.ipynb \
+    --execute experiment.ipynb \
+    --output experiment_executed.ipynb \
     --ExecutePreprocessor.timeout=-1
 ```
 

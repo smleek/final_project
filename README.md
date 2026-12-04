@@ -34,11 +34,74 @@ Next: We plan to build our own version of SMOTE that creates new samples in a di
 
 ## Working Investigation - November 12, 2026
 
-Please see [`working_investigation.md`](working_investigation.md) for a more detailed overview of our efforts. Code for this checkpoint can be found in [`global_gauss_sample/classifying.ipynb`](global_gauss_sample/classifying.ipynb).
+Please see [`working_investigation.md`](../checkpoints/working_investigation.md) for a more detailed overview of our efforts. Code for this checkpoint can be found in [`classifying.ipynb`](../initial_GGOS/classifying.ipynb).
 
 ## MLSMOTE Investigation - November 19, 2026
 
-We tested standard and paper-aligned MLSMOTE, plus Gaussian MLSMOTE, on our multilabel dataset. MLSMOTE did not improve predictive performance over the baseline.
+See [`evidence_and_interpretation.md`](../checkpoints/evidence_and_interpretation.md) for more details on this checkpoint. 
 
-See [`evidence_and_interpretation.md`](evidence_and_interpretation.md) for results and interpretation. Code is available in [`mlsmote_updated.py`](MLSMOTE/mlsmote_updated.py), [`mlsmote_gaussian_att2.ipynb`](MLSMOTE/mlsmote_gaussian_att2.ipynb), and [`mlsmote_gaussian.ipynb`](MLSMOTE/mlsmote_gaussian.ipynb).
+MLSMOTE is an iteration on SMOTE that was published in 2015 specifically for multi-label data. We thought this might be a way to improve the performance of our SMOTE alternative, so we combined global gaussian oversampling with MLSMOTE. We tested standard and paper-aligned MLSMOTE, plus Gaussian MLSMOTE, on our multilabel dataset. MLSMOTE did not improve predictive performance over the baseline, so we will not be incorporating it into the final product. 
 
+See [`evidence_and_interpretation.md`](../checkpoints/evidence_and_interpretation.md) for results and interpretation. Code is available in [`mlsmote_updated.py`](MLSMOTE/mlsmote_updated.py), [`mlsmote_gaussian_att2.ipynb`](MLSMOTE/mlsmote_gaussian_att2.ipynb), and [`mlsmote_gaussian.ipynb`](MLSMOTE/mlsmote_gaussian.ipynb).
+
+## Reproduction Instructions 
+
+See [`reproduction-draft.md`](../checkpoints/reproduction-draft.md) for a more thorough explanation of the results from our most recent experiment. 
+
+Complete code and results are available in [`experiment.ipynb`](experiment.ipynb), and the required dataset [`cleaned_animes.csv`](cleaned_animes.csv) is available in the repository as well. 
+
+### Setup and Reproduction 
+
+#### System requirements: 
+* Python 3.11.5
+* uv package and environment manager
+* Git
+* Jupyter-compatible notebook editor (e.g. VSCode)
+
+#### Clone repository 
+
+```
+git clone https://github.com/smleek/final_project.git
+cd final_project
+```
+
+#### Set up Python environment 
+
+```
+uv python install 3.11.5
+uv sync --locked
+```
+
+#### Input data
+
+Use [`cleaned_animes.csv`](cleaned_animes.csv), which is included in the repository. 
+
+#### Run Commands
+
+The main code and results are contained in [`experiment.ipynb`](experiment.ipynb). To reproduce from the CLI: 
+
+```
+uv run --with nbconvert jupyter nbconvert \
+    --to notebook \
+    --execute experiment.ipynb \
+    --output experiment_executed.ipynb \
+    --ExecutePreprocessor.timeout=-1
+```
+
+Alternatively, open [`experiment.ipynb`](experiment.ipynb), select the included ```.venv``` Python environment as the kernel, and execute the cells sequentially. 
+
+### Main Results 
+
+
+| Method | Macro-F1 Mean | Macro-F1 SD | Micro-F1 Mean | Micro-F1 SD |
+|---|---:|---:|---:|---:|
+| Logistic regression | 0.300152 | 0.001238 | 0.430963 | 0.001155 |
+| Weighted logistic regression | 0.370687 | 0.003820 | 0.465533 | 0.003348 |
+| SMOTE | 0.392557 | 0.007033 | 0.525868 | 0.004051 |
+| Global Gaussian Oversampling | 0.385380 | 0.010357 | 0.520307 | 0.018157 |
+
+Global Gaussian Oversampling improved mean macro-F1 by 28.40% and mean micro-F1 by 20.73% relative to our baseline of unweighted logistic regression. Although SMOTE achieved the highest mean test macro-F1 and micro-F1, Global Gaussian Oversampling achieved comparable observed performance and outperformed both logistic regression baselines.
+
+### Known Gaps and Limitations
+
+Although Global Gaussian Oversampling outperformed SMOTE in our preliminary investigation, this advantage did not persist under our revised experimental framework. Both oversampling methods improved in absolute classification performance, but SMOTE experienced a greater improvement. We hope to close this gap through further development of our Global Gaussian Oversampling method. 
