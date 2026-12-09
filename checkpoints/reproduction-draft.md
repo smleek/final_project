@@ -22,11 +22,11 @@ uv sync --locked
 
 ### Input data
 
-Use [`cleaned_animes.csv`](cleaned_animes.csv), which is included in the repository. 
+Use [`cleaned_animes.csv`](../data_and_cleaning/cleaned_animes.csv), which is included in the repository. 
 
 ## Run Commands
 
-The main code and results are contained in [`experiment.ipynb`](experiment.ipynb). To reproduce from the CLI: 
+The main code and results are contained in [`experiment.ipynb`](../final_GGOS/experiment.ipynb). To reproduce from the CLI: 
 
 ```
 uv run --with nbconvert jupyter nbconvert \
@@ -36,7 +36,7 @@ uv run --with nbconvert jupyter nbconvert \
     --ExecutePreprocessor.timeout=-1
 ```
 
-Alternatively, open [`experiment.ipynb`](experiment.ipynb), select the included ```.venv``` Python environment as the kernel, and execute the cells sequentially. 
+Alternatively, open [`experiment.ipynb`](../final_GGOS/experiment.ipynb), select the included ```.venv``` Python environment as the kernel, and execute the cells sequentially. 
 
 The notebook performs the following operations:
 

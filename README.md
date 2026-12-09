@@ -16,7 +16,7 @@ To assess our model, we will work with the Kaggle anime synopsis dataset at http
 
 ### Data
 
-The data was obtained from https://www.kaggle.com/datasets/battos/myanimelist-animes. We cleaned the data by removing duplicates and missing synopses. See the cleaned dataset at  [`cleaned_animes.csv`](cleaned_animes.csv). 
+The data was obtained from https://www.kaggle.com/datasets/battos/myanimelist-animes. We cleaned the data by removing duplicates and missing synopses. See the cleaned dataset at  [`cleaned_animes.csv`](../data_and_cleaning/cleaned_animes.csv). 
 
 Regarding cleaning and preprocessing, which was done in [`cleaning.ipynb`](cleaning.ipynb), we care mainly about the ```title_english```, ```synopsis```, and ```genres``` fields, so we selected those. We removed any rows with null values for ```synopsis``` and ```genres```.
 
@@ -48,7 +48,7 @@ See [`evidence_and_interpretation.md`](../checkpoints/evidence_and_interpretatio
 
 See [`reproduction-draft.md`](../checkpoints/reproduction-draft.md) for a more thorough explanation of the results from our most recent experiment. 
 
-Complete code and results are available in [`experiment.ipynb`](experiment.ipynb), and the required dataset [`cleaned_animes.csv`](cleaned_animes.csv) is available in the repository as well. 
+Complete code and results are available in [`experiment.ipynb`](experiment.ipynb), and the required dataset [`cleaned_animes.csv`](../data_and_cleaning/cleaned_animes.csv) is available in the repository as well. 
 
 ### Setup and Reproduction 
 
@@ -74,7 +74,7 @@ uv sync --locked
 
 #### Input data
 
-Use [`cleaned_animes.csv`](cleaned_animes.csv), which is included in the repository. 
+Use [`cleaned_animes.csv`](../data_and_cleaning/cleaned_animes.csv), which is included in the repository. 
 
 #### Run Commands
 

@@ -23,7 +23,7 @@ pred_global = fit_oversampled_model(X_train_svd, X_test_svd, y_train, method="gl
 
 ### Results
 
-Using the cleaned dataset [`cleaned_animes.csv`](cleaned_animes.csv) from the past checkpoint, we were able to compare SMOTE and global gaussian oversampling on the data. Both SMOTE and global gaussian oversampling improved the macro f1 score while decreasing the Micro F1 score, but global oversampling was an improvement over SMOTE in both scores. 
+Using the cleaned dataset [`cleaned_animes.csv`](../data_and_cleaning/cleaned_animes.csv) from the past checkpoint, we were able to compare SMOTE and global gaussian oversampling on the data. Both SMOTE and global gaussian oversampling improved the macro f1 score while decreasing the Micro F1 score, but global oversampling was an improvement over SMOTE in both scores. 
 
 ### Performance
 | Method  | Macro F1 | Micro F1
