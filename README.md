@@ -1,7 +1,6 @@
-# STAT 486 Project Plan
+## STAT 486 Final Project
 
-See [`project-plan.md`](checkpoints/project-plan.md) for further details. 
-
+### Global Gaussian Oversampling: An Attempt at Improvement on SMOTE for Multi-Label Text Classification
 
 ## Reproduction Instructions - December 3, 2026
 
@@ -111,14 +110,7 @@ Code is available in [`mlsmote_updated.py`](MLSMOTE/mlsmote_updated.py), [`mlsmo
 
 ## Working Investigation - November 12, 2026
 
-# Working Investigation
-
-**Checkpoint:** November 12, 2026, by 11:59 PM Mountain Time  
-**Team:** Brayden Humpherys, Alyssa Wilson, Sujin Leek
-**Route:**A
-**Date:** November 12, 2026
-
-## Working code and evidence
+### Working code and evidence
 
 Our attempts to provide an alternative to SMOTE that is more distributionally-aware and increases Macro-F1 Score are detailed below. 
 
@@ -126,7 +118,7 @@ Our attempts to provide an alternative to SMOTE that is more distributionally-aw
 
 The inputs for the investigation were the cleaned anime dataset, which was vectorized via TF-IDF and reduced to 100 components using Truncated SVD. Multilabel binarization was also applied to the 21 genres. 
 
-##### Reproduction Command 
+### Reproduction Command 
 
 This command should be executed within the notebook after executing the entire notebook in order to ensure all required functions have been defined and packages have been imported. 
 
