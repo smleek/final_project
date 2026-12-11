@@ -60,7 +60,7 @@ This class-level Gaussian distribution was parameterized as follows:
 
 **Feature-wise standard deviation**: $`\hat{\sigma}_{cj} =\sqrt{\frac{1}{n_c}\sum_{\mathbf{x}_i\in X_c} (x_{ij}-\hat{\mu}_{cj})^2}`$
 
-**Diagonal covariance matrix**: $`D_c=\operatorname{diag} \left(\max(\hat{\boldsymbol{\sigma}}_c,10^{-6})\right)`$
+**Diagonal covariance matrix**: $D_c=\mathrm{diag} \left(\max(\hat{\boldsymbol{\sigma}}_c,10^{-6})\right)$
 
 **New observation generation**: $`\tilde{\mathbf{x}}_c\sim \mathcal{N}_p\left( \hat{\boldsymbol{\mu}}_c, \alpha^2D_c^2 \right)`$
 
