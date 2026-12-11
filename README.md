@@ -2,9 +2,9 @@
 
 ### Global Gaussian Oversampling: An Attempt at Improvement on SMOTE for Multi-Label Text Classification
 
-## Reproduction Instructions - December 3, 2026
+For a comprehensive overview of our project, see [`report.md`](report.md). 
 
-See [`reproduction-draft.md`](checkpoints/reproduction-draft.md) for a more thorough explanation of the results from our most recent experiment. 
+## Reproduction Instructions 
 
 Complete code and results are available in [`experiment.ipynb`](final_GGOS/experiment.ipynb), and the required dataset [`cleaned_animes.csv`](data_and_cleaning/cleaned_animes.csv) is available in the repository as well. 
 
@@ -84,6 +84,12 @@ Although Global Gaussian Oversampling outperformed SMOTE in our preliminary inve
 One possible explanation is that our preliminary investigation required complete class balancing, which resulted in excessive generation of synthetic observations for underrepresented genres. Global Gaussian Oversampling may have been more robust to this aggressive oversampling because synthetic observations were concentrated around the minority-class mean rather than generated through local interpolation as in SMOTE. In our revised experiment, partial oversampling and limits on synthetic observation generation may have mitigated some of the disadvantages experienced by SMOTE in our initial work. 
 
 Nevertheless, the revised experiment provides a more rigorous evaluation of both methods and demonstrates that Global Gaussian Oversampling remains a competitive alternative to SMOTE.
+
+## Other Repository Information 
+
+The sections below are part of checkpoints throughout the project timeline. Original checkpoint files are stored in [`checkpoints`](checkpoints). 
+
+The most recent GGOS iteration is available in [`final_GGOS`](final_GGOS), and the needed data and cleaning files are available in [`data_and_cleaning`](data_and_cleaning). Other development is contained in [`initial_GGOS`](initial_GGOS) and [`MLSMOTE`](MLSMOTE). 
 
 ## MLSMOTE Investigation - November 19, 2026
 
@@ -181,5 +187,5 @@ SMOTE is a widely used oversampling technique that helps to adjust for data that
 
 While we think that our new method might be able to improve macro F1-score relative to standard SMOTE, it’s possible that our proposed framework could make inferences that are wholly incorrect. We hope to create a method that maintains the accuracy seen in SMOTE, but reduces some of the drawbacks created by oversampling and introducing extra variability.
 
-To assess our model, we will work with the Kaggle anime synopsis dataset at https://www.kaggle.com/datasets/battos/myanimelist-animes.
+To assess our model, we will work with the Kaggle anime synopsis dataset at https://www.kaggle.com/datasets/battos/myanimelist-animes. This dataset is available for use under the MIT license.
 
