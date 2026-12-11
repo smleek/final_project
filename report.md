@@ -1,22 +1,23 @@
-—---------------------------------------------New Template Rearranged--------------------------------------------
-
 # Global Gaussian Oversampling: An Attempt at Improvement on SMOTE for Multi-Label Text Classification
 
 **Team:** Sujin Leek, Brayden Humpherys, Alyssa Wilson
+
 **Route:** A: develop something new
+
 **Repository:** https://github.com/smleek/final_project
+
 
 ## Why we chose this project
 
 A common problem in machine learning classification is that there are more observations available for one class than another. This leads to stronger classification of one class and misleading metrics. To mitigate this issue, there are myriad oversampling techniques that seek to improve minority class performance.
 
-SMOTE (Synthetic Minority Over-sampling Technique) is one oversampling method often used for these situations, and common in text classification scenarios. However, SMOTE generates synthetic observations by generating a new point between two neighboring minority class observations, which could limit the variability of generated data. SMOTE also uses nearest neighbors as part of is data generation, making it computationally expensive.
+SMOTE (Synthetic Minority Over-sampling Technique) is one oversampling method often used for these situations, and is common in text classification scenarios. However, SMOTE generates synthetic observations by generating a new point between two neighboring minority class observations, which could limit the variability of generated data. SMOTE also uses nearest neighbors as part of its data generation, making it computationally expensive.
 
-Our research question was: Could we improve upon SMOTE by implementing global class level information to generate more varied synthetic observations? We wanted to develop and evaluate an alternative oversampling method that could improve classification of imbalance data. Specifically, we hoped to improve macro F1-score.
+Our research question was: Could we improve upon SMOTE by implementing global class level information to generate more varied synthetic observations? We wanted to develop and evaluate an alternative oversampling method that could improve classification of imbalanced data. Specifically, we hoped to improve macro F1-score.
 
 ## What we planned and what we did
 
-After some thought, we came up with a method we called Global Gaussian Oversampling (GGOS), which calculates a multivariate normal distribution for each genre, then samples from that distribution to create a new observation. 
+After some thought, we came up with a method we called Global Gaussian Oversampling (GGOS), which calculates a multivariate normal distribution for each class, then samples from that distribution to create a new observation. 
 
 ### Dataset
 
@@ -24,11 +25,11 @@ The data we worked with for this project was a comprehensive anime genre classif
 
 Our goal was to use title and synopsis to predict genres. Each anime was assigned at least one genre, and usually more. An example observation is as follows:
 
-Title: Cowboy Bebop
+**Title**: Cowboy Bebop
 
-Synopsis: Crime is timeless. By the year 2071, humanity has expanded across the galaxy, filling the surface of other planets with settlements like those on Earth. These new societies are plagued by murder, drug use, and theft, and intergalactic outlaws are hunted by a growing number of tough bounty hunters. Spike Spiegel and Jet Black pursue criminals throughout space to make a humble living. Beneath his goofy and aloof demeanor, Spike is haunted by the weight of his violent past. Meanwhile, Jet manages his own troubled memories while taking care of Spike and the Bebop, their ship. The duo is joined by the beautiful con artist Faye Valentine, odd child Edward Wong Hau Pepelu Tivrusky IV, and Ein, a bioengineered Welsh corgi. While developing bonds and working to catch a colorful cast of criminals, the Bebop crew's lives are disrupted by a menace from Spike's past. As a rival's maniacal plot continues to unravel, Spike must choose between life with his newfound family or revenge for his old wounds.
+**Synopsis**: Crime is timeless. By the year 2071, humanity has expanded across the galaxy, filling the surface of other planets with settlements like those on Earth. These new societies are plagued by murder, drug use, and theft, and intergalactic outlaws are hunted by a growing number of tough bounty hunters. Spike Spiegel and Jet Black pursue criminals throughout space to make a humble living. Beneath his goofy and aloof demeanor, Spike is haunted by the weight of his violent past. Meanwhile, Jet manages his own troubled memories while taking care of Spike and the Bebop, their ship. The duo is joined by the beautiful con artist Faye Valentine, odd child Edward Wong Hau Pepelu Tivrusky IV, and Ein, a bioengineered Welsh corgi. While developing bonds and working to catch a colorful cast of criminals, the Bebop crew's lives are disrupted by a menace from Spike's past. As a rival's maniacal plot continues to unravel, Spike must choose between life with his newfound family or revenge for his old wounds.
 
-Genres: Action, Sci-Fi
+**Genres**: Action, Sci-Fi
 
 With strong data imbalance, it was clear that oversampling would be an important part of a good classifier for this dataset. For example, Comedy genre had 3,417 observations, while the Erotica genre only had 50. This is the imbalance that can make it hard to classify rare genres. Another challenge was that each anime could have multiple genres, or classes. This made this problem a multi-label classification problem.
 
@@ -39,40 +40,29 @@ The imbalance across all genres is shown in [`genre_counts.png`](data_and_cleani
 Our motivation was to use oversampling to improve text classification, specifically for rare genres. As mentioned above, we believe the standard methods of using SMOTE has some limitations. SMOTE lacks variation in the generated data, is computationally expensive because of its use of nearest neighbors, and could have privacy concerns if all data points are needed to create new data. These all contribute to our motivation of creating an alternative to SMOTE that is more variable, efficient, and doesn’t rely on nearest neighbors.
 
 We first established a baseline classification pipeline using:
-TF-IDF to convert titles and synopses into numerical features
-Truncated SVD: reduced the dimensionality of the text
-Logistic regression as a classifier to predict each genre
+
+* TF-IDF to convert titles and synopses into numerical features
+
+
+* Truncated SVD: reduced the dimensionality of the text
+
+
+* Logistic regression as a classifier to predict each genre
+
 
 We evaluated performance using macro F1 and micro F1 scores. Macro F1 was our main target because it gives equal weight to each genre, making it super useful for evaluating minority class predictive performance.
 
 Our proposed alternative was Global Gaussian Oversampling (GGOS). Rather than relying on local neighbors, GGOS uses global class-level statistics to generate synthetic observations. For each minority class, GGOS calculates the mean and standard deviation of its features, then samples new observations from a gaussian distribution. Our hypothesis was that this approach would introduce greater variability than SMOTE and possibly improve minority class classification (measured by macro F1 score). The implementation is in [`experiment.ipynb`](final_GGOS/experiment.ipynb).
+
 This class-level Gaussian distribution was parameterized as follows: 
 
-Mean vector:
-$
-\hat{\boldsymbol{\mu}}_c
-=\frac{1}{n_c}\sum_{\mathbf{x}_i\in X_c}\mathbf{x}_i
-$
+**Mean vector**: $\hat{\boldsymbol{\mu}}_c =\frac{1}{n_c}\sum_{\mathbf{x}_i\in X_c}\mathbf{x}_i$
 
-Feature-wise standard deviation: 
-$\hat{\sigma}_{cj}
-=\sqrt{\frac{1}{n_c}\sum_{\mathbf{x}_i\in X_c}
-(x_{ij}-\hat{\mu}_{cj})^2}$
+**Feature-wise standard deviation**: $\hat{\sigma}_{cj} =\sqrt{\frac{1}{n_c}\sum_{\mathbf{x}_i\in X_c} (x_{ij}-\hat{\mu}_{cj})^2}$
 
+**Diagonal covariance matrix**: $D_c=\operatorname{diag} \left(\max(\hat{\boldsymbol{\sigma}}_c,10^{-6})\right)$
 
-Diagonal covariance matrix: 
-$
-D_c=\operatorname{diag}
-\left(\max(\hat{\boldsymbol{\sigma}}_c,10^{-6})\right)
-$
-
-New observation generation:
-$
-\tilde{\mathbf{x}}_c\sim
-\mathcal{N}_p\left(
-\hat{\boldsymbol{\mu}}_c,
-\alpha^2D_c^2
-\right)$
+**New observation generation**: $\tilde{\mathbf{x}}_c\sim \mathcal{N}_p\left( \hat{\boldsymbol{\mu}}_c, \alpha^2D_c^2 \right)$
 
 
 
@@ -113,7 +103,7 @@ However, our predictive performance actually decreased slightly. Even though we 
 
 ### Setback: Improved experimental design
 
-After our MLSMOTE experiment, we returned to our original comparison between SMOTE and Global Gaussian Oversampling and realized that our original experimental design had some limitations. We were fully balancing the minority classes, which meant generating potentially excessive numbers of synthetic observations and were not using a separate validation set to tune our model parameters. 
+After our MLSMOTE experiment, we returned to our original comparison between SMOTE and Global Gaussian Oversampling and realized that our original experimental design had some limitations. We were fully balancing the minority classes, which meant generating potentially excessive numbers of synthetic observations. Additionally, we were not using a separate validation set to tune our model parameters. 
 
 In the revised experiment, we introduced 60/20/20 training, validation, and test sets using iterative multi-label stratification to better preserve genre frequencies across partitions. We also limited oversampling, tuned prediction thresholds using validation performance, and repeated the experiment with three different random seeds. Weighted logistic regression was added as a baseline to determine whether synthetic methods truly offered an advantage over class weighting. Additionally, hyperparameters and classification thresholds were optimized as shown below. This gave us a much more rigorous comparison of SMOTE and GGOS. The complete reproducible comparison is in [`experiment.ipynb`](final_GGOS/experiment.ipynb).
 
@@ -126,16 +116,16 @@ In the revised experiment, we introduced 60/20/20 training, validation, and test
 
 ## Final outcomes
 
-| Method | Macro-F1 Mean | Macro-F1 SD | Micro-F1 Mean | Micro-F1 SD |
+| Method | Macro F1 Mean | Macro F1 SD | Micro F1 Mean | Micro F1 SD |
 |---|---:|---:|---:|---:|
 | Logistic regression | 0.300152 | 0.001238 | 0.430963 | 0.001155 |
 | Weighted logistic regression | 0.370687 | 0.003820 | 0.465533 | 0.003348 |
 | SMOTE | 0.392557 | 0.007033 | 0.525868 | 0.004051 |
 | Global Gaussian Oversampling | 0.385380 | 0.010357 | 0.520307 | 0.018157 |
 
-The comparison is visualized in [`results.png`](data_and_cleaning/results.png).
+GGOS improved mean macro F1 by 28.40% and mean micro F1 by 20.73% relative to our baseline of unweighted logistic regression. Although SMOTE achieved the highest mean test macro F1 and micro F1, Global Gaussian Oversampling achieved comparable observed performance and outperformed both logistic regression baselines.
 
-GGOS improved mean macro-F1 by 28.40% and mean micro-F1 by 20.73% relative to our baseline of unweighted logistic regression. Although SMOTE achieved the highest mean test macro-F1 and micro-F1, Global Gaussian Oversampling achieved comparable observed performance and outperformed both logistic regression baselines.
+The comparison is visualized in [`results.png`](data_and_cleaning/results.png).
 
 ## What we learned and would do next
 
@@ -149,7 +139,7 @@ Another lesson learned was the importance of good experimental design. Relying o
 
 Future work on this project could go in many directions. SMOTE combined with Gaussian perturbation of points was one considered direction, and was even tested and found to outperform SMOTE on this dataset. However, the project requires a defensibly new method, and there are already published works on Gaussian perturbation-based SMOTE. 
 
-Other possibilities that combine score optimization with computational resource management are incorporating understampling as well as oversampling and testing the time spent on synthetic data creation between SMOTE and GGOS. 
+Other possibilities that combine score optimization with computational resource management are incorporating undersampling as well as oversampling and testing the time spent on synthetic data creation between SMOTE and GGOS. 
 
 Perhaps the most important next step would be to test GGOS versus SMOTE on different datasets and exploring non-text applications. 
 
@@ -159,19 +149,22 @@ Finally, one point of feedback brought up during project presentation was that t
 
 ### Reproduction
 
-To reproduce the final results of this endeavor, follow the reproduction instructions in the repository’s README.md. 
+To reproduce the final results of this endeavor, follow the reproduction instructions in [README.md](README.md). 
 
 ### Contributions
 
-All teammates contributed equally. Sujin provided the initial classification setup as well as the GGOS framework, preliminary experiment, and final comparison.  Alyssa helped verify the functions, specifically with MLSMOTE comparisons, and helped synthesize and organize findings.
+All teammates contributed equally. Sujin provided the initial classification setup as well as the GGOS framework, preliminary experiment, and final comparison. Alyssa helped verify the functions, specifically with MLSMOTE comparisons, and helped synthesize and organize findings.
 
 ### AI assistance
 
-OpenAI’s ChatGPT (GPT-6) was used to assist with coding, data visualization, brainstorming, and finding sources. 
+OpenAI’s ChatGPT (GPT-6) was used throughout the project to assist with coding, brainstorming, understanding new concepts, data visualization, and finding sources. In regards to this report, OpenAI’s ChatGPT (GPT-6) was used to consolidate references. 
 
 ### References
 
+#### Data
+
 Battos. (n.d.). MyAnimeList anime data [Data set]. Kaggle. https://www.kaggle.com/datasets/battos/myanimelist-animes
+#### Papers and Articles
 
 Charte, F., Rivera, A. J., del Jesus, M. J., & Herrera, F. (2015). MLSMOTE: Approaching imbalanced multilabel learning through synthetic instance generation. Knowledge-Based Systems, 89, 385–397. https://doi.org/10.1016/j.knosys.2015.07.019
 
@@ -181,6 +174,9 @@ Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). SMOTE: Sy
 
 Niteshsukhwani. (2020, June 15). Handling data imbalance in multi-label classification (MLSMOTE). TheCyPhy. https://medium.com/thecyphy/handling-data-imbalance-in-multi-label-classification-mlsmote-531155416b87 
 
+#### Code
+
 Niteshsukhwani. (n.d.). MLSMOTE [Computer software]. GitHub. https://github.com/niteshsukhwani/MLSMOTE 
 
-
+#### Packages 
+All experiments were conducted in Python. Data manipulation and numerical computations were performed using pandas (McKinney, 2010) and NumPy (Harris et al., 2020). Feature extraction, dimensionality reduction, classification, and performance evaluation were implemented using scikit-learn (Pedregosa et al., 2011). SMOTE was implemented using imbalanced-learn (Lemaître et al., 2017), and multi-label stratification was performed using the iterative-stratification package, based on the methodology of Sechidis et al. (2011). Data visualizations were produced using Matplotlib (Hunter, 2007). Package versions and environment specifications are documented in the repository's [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock) files. 
