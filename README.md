@@ -111,7 +111,7 @@ The revised implementation increased macro precision slightly, from 0.397094 to 
 
 We are considering returning to the initial global-Gaussian oversampling approach separately from MLSMOTE because MLSMOTE has not improved predictive accuracy in our multilabel experiments. The notebook comparisons suggest that neighbor-based oversampling did not make the smallest minority genres learnable, so we will test whether representation changes, label thresholds, or class weighting have more effect than the oversampling design.
 
-Code is available in [`mlsmote_updated.py`](MLSMOTE/mlsmote_updated.py), [`mlsmote_gaussian_att2.ipynb`](MLSMOTE/mlsmote_gaussian_att2.ipynb), and [`mlsmote_gaussian.ipynb`](MLSMOTE/mlsmote_gaussian.ipynb).
+Code is available in [`mlsmote_updated.py`](MLSMOTE/mlsmote_updated.py), [`mlsmote_gaussian_initial.ipynb`](MLSMOTE/mlsmote_gaussian_initial.ipynb), and [`mlsmote_gaussian_final.ipynb`](MLSMOTE/mlsmote_gaussian_final.ipynb).
 
 
 ## Working Investigation - November 12, 2026

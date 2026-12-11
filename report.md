@@ -65,8 +65,6 @@ This class-level Gaussian distribution was parameterized as follows:
 **New observation generation**: $`\tilde{\mathbf{x}}_c\sim \mathcal{N}_p\left( \hat{\boldsymbol{\mu}}_c, \alpha^2D_c^2 \right)`$
 
 
-
-
 ### Initial results: SMOTE vs Global Gaussian Oversampling
 
 Our first experiment used an 80/20 train/test split to compare a baseline of no oversampling, SMOTE, and GGOS, with the below results. 
@@ -154,7 +152,7 @@ To reproduce the final results of this endeavor, follow the reproduction instruc
 
 ### Contributions
 
-All teammates contributed equally. Sujin provided the initial classification setup as well as the GGOS framework, preliminary experiment, and final comparison. Alyssa helped verify the functions, specifically with MLSMOTE comparisons, and helped synthesize and organize findings.
+All teammates contributed equally. Sujin provided the initial classification setup as well as the GGOS framework, preliminary experiment, and final comparison. Alyssa helped verify the functions, specifically with MLSMOTE comparisons, and helped synthesize and organize findings. Brayden helped brainstorm the project direction, built reproducible Gaussian MLSMOTE, and helped created visuals. 
 
 ### AI assistance
 
