@@ -41,12 +41,12 @@ The main code and results are contained in [`experiment.ipynb`](final_GGOS/exper
 ```
 uv run --with nbconvert jupyter nbconvert \
     --to notebook \
-    --execute experiment.ipynb \
+    --execute final_GGOS/experiment.ipynb \
     --output experiment_executed.ipynb \
     --ExecutePreprocessor.timeout=-1
 ```
 
-Alternatively, open [`experiment.ipynb`](final_GGOS/experiment.ipynb), select the included ```.venv``` Python environment as the kernel, and execute the cells sequentially. 
+Alternatively, open [`experiment.ipynb`](final_GGOS/experiment.ipynb), select the ```.venv``` Python environment created by ```uv sync``` as the kernel, and execute the cells sequentially. 
 
 The notebook performs the following operations: 
 
