@@ -20,7 +20,7 @@ After some thought, we came up with a method we called Global Gaussian Oversampl
 
 ### Dataset
 
-The data we worked with for this project was a comprehensive anime genre classification dataset gathered from MyAnimeList and obtained via Kaggle. Original data includes title, synopsis, broadcast details, genres, production studios, user scores, and engagement metrics.
+The data we worked with for this project was a comprehensive anime genre classification dataset gathered from MyAnimeList and obtained via [Kaggle](https://www.kaggle.com/datasets/battos/myanimelist-animes). Original data includes title, synopsis, broadcast details, genres, production studios, user scores, and engagement metrics. The final analysis used [`cleaned_animes.csv`](data_and_cleaning/cleaned_animes.csv); the cleaning decisions are documented in [`cleaning.ipynb`](data_and_cleaning/cleaning.ipynb).
 
 Our goal was to use title and synopsis to predict genres. Each anime was assigned at least one genre, and usually more. An example observation is as follows:
 
@@ -31,6 +31,8 @@ Synopsis: Crime is timeless. By the year 2071, humanity has expanded across the 
 Genres: Action, Sci-Fi
 
 With strong data imbalance, it was clear that oversampling would be an important part of a good classifier for this dataset. For example, Comedy genre had 3,417 observations, while the Erotica genre only had 50. This is the imbalance that can make it hard to classify rare genres. Another challenge was that each anime could have multiple genres, or classes. This made this problem a multi-label classification problem.
+
+The imbalance across all genres is shown in [`genre_counts.png`](data_and_cleaning/genre_counts.png). Our [`macro_vs_micro.png`](data_and_cleaning/macro_vs_micro.png) figure explains why we emphasized macro-F1: micro-F1 gives substantially more influence to labels with many observations, while macro-F1 weights each genre equally.
 
 ### Motivation and project path
 
@@ -43,7 +45,7 @@ Logistic regression as a classifier to predict each genre
 
 We evaluated performance using macro F1 and micro F1 scores. Macro F1 was our main target because it gives equal weight to each genre, making it super useful for evaluating minority class predictive performance.
 
-Our proposed alternative was Global Gaussian Oversampling (GGOS). Rather than relying on local neighbors, GGOS uses global class-level statistics to generate synthetic observations. For each minority class, GGOS calculates the mean and standard deviation of its features, then samples new observations from a gaussian distribution. Our hypothesis was that this approach would introduce greater variability than SMOTE and possibly improve minority class classification (measured by macro F1 score). 
+Our proposed alternative was Global Gaussian Oversampling (GGOS). Rather than relying on local neighbors, GGOS uses global class-level statistics to generate synthetic observations. For each minority class, GGOS calculates the mean and standard deviation of its features, then samples new observations from a gaussian distribution. Our hypothesis was that this approach would introduce greater variability than SMOTE and possibly improve minority class classification (measured by macro F1 score). The implementation is in [`experiment.ipynb`](final_GGOS/experiment.ipynb).
 This class-level Gaussian distribution was parameterized as follows: 
 
 Mean vector:
@@ -86,6 +88,8 @@ Our first experiment used an 80/20 train/test split to compare a baseline of no 
 | SMOTE      | 0.252019   | 0.31472
 | Global Gaussian Oversampling      | 0.297903     | 0.35897
 
+The preliminary comparison was run in [`classifying.ipynb`](initial_GGOS/classifying.ipynb).
+
 With a strong result from GGOS, we decided to proceed with our framework. 
 
 ## Challenges and decisions along the way
@@ -95,7 +99,7 @@ With a strong result from GGOS, we decided to proceed with our framework.
 Because our initial comparisons did not account for the multi-label aspect of the data, we decided to incorporate Multi-label SMOTE, which was a technique published in 2015. MLSMOTE extends SMOTE to multi-label classification by identifying minority labels using an imbalance ratio, finding nearest neighbors for observations containing those minority labels, and generating synthetic features through interpolation as in SMOTE. Synthetic labels are assigned if more than 50% of observations in the neighborhood have that label, allowing the synthetic observation to have multiple labels while preserving some of the local relationships between genres. 
 
 Unfortunately, better label balance did not translate into better predictive performance.
-We initially implemented an existing version of MLSMOTE from Github (see References), but found that it combined observations from all minority labels into one neighbor pool. This wasn't fully consistent with the original paper, which creates separate neighbor bags for each minority label. We rewrote the implementation to better follow the original algorithm. This generated 282 synthetic observations and reduced the mean imbalance ratio from 12.68 to 8.38. 
+We initially implemented an existing version of MLSMOTE from Github (see References), but found that it combined observations from all minority labels into one neighbor pool. This wasn't fully consistent with the original paper, which creates separate neighbor bags for each minority label. We rewrote the implementation to better follow the original algorithm in [`mlsmote_updated.py`](MLSMOTE/mlsmote_updated.py). This generated 282 synthetic observations and reduced the mean imbalance ratio from 12.68 to 8.38. 
 
 ### Performance
 | Method  | Macro F1 | Micro F1
@@ -111,7 +115,7 @@ However, our predictive performance actually decreased slightly. Even though we 
 
 After our MLSMOTE experiment, we returned to our original comparison between SMOTE and Global Gaussian Oversampling and realized that our original experimental design had some limitations. We were fully balancing the minority classes, which meant generating potentially excessive numbers of synthetic observations and were not using a separate validation set to tune our model parameters. 
 
-In the revised experiment, we introduced 60/20/20 training, validation, and test sets using iterative multi-label stratification to better preserve genre frequencies across partitions. We also limited oversampling, tuned prediction thresholds using validation performance, and repeated the experiment with three different random seeds. Weighted logistic regression was added as a baseline to determine whether synthetic methods truly offered an advantage over class weighting. Additionally, hyperparameters and classification thresholds were optimized as shown below. This gave us a much more rigorous comparison of SMOTE and GGOS. 
+In the revised experiment, we introduced 60/20/20 training, validation, and test sets using iterative multi-label stratification to better preserve genre frequencies across partitions. We also limited oversampling, tuned prediction thresholds using validation performance, and repeated the experiment with three different random seeds. Weighted logistic regression was added as a baseline to determine whether synthetic methods truly offered an advantage over class weighting. Additionally, hyperparameters and classification thresholds were optimized as shown below. This gave us a much more rigorous comparison of SMOTE and GGOS. The complete reproducible comparison is in [`experiment.ipynb`](final_GGOS/experiment.ipynb).
 
 | Hyperparameter | Candidate values | Applicable methods |
 |---|---|---|
@@ -128,6 +132,8 @@ In the revised experiment, we introduced 60/20/20 training, validation, and test
 | Weighted logistic regression | 0.370687 | 0.003820 | 0.465533 | 0.003348 |
 | SMOTE | 0.392557 | 0.007033 | 0.525868 | 0.004051 |
 | Global Gaussian Oversampling | 0.385380 | 0.010357 | 0.520307 | 0.018157 |
+
+The comparison is visualized in [`results.png`](data_and_cleaning/results.png).
 
 GGOS improved mean macro-F1 by 28.40% and mean micro-F1 by 20.73% relative to our baseline of unweighted logistic regression. Although SMOTE achieved the highest mean test macro-F1 and micro-F1, Global Gaussian Oversampling achieved comparable observed performance and outperformed both logistic regression baselines.
 
@@ -157,7 +163,7 @@ To reproduce the final results of this endeavor, follow the reproduction instruc
 
 ### Contributions
 
-All teammates contributed equally. Sujin provided the initial classification setup as well as the GGOS framework, preliminary experiment, and final comparison. 
+All teammates contributed equally. Sujin provided the initial classification setup as well as the GGOS framework, preliminary experiment, and final comparison.  Alyssa helped verify the functions, specifically with MLSMOTE comparisons, and helped synthesize and organize findings.
 
 ### AI assistance
 
