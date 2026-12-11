@@ -6,7 +6,7 @@
 
 See [`reproduction-draft.md`](checkpoints/reproduction-draft.md) for a more thorough explanation of the results from our most recent experiment. 
 
-Complete code and results are available in [`experiment.ipynb`](experiment.ipynb), and the required dataset [`cleaned_animes.csv`](data_and_cleaning/cleaned_animes.csv) is available in the repository as well. 
+Complete code and results are available in [`experiment.ipynb`](final_GGOS/experiment.ipynb), and the required dataset [`cleaned_animes.csv`](data_and_cleaning/cleaned_animes.csv) is available in the repository as well. 
 
 ### Setup and Reproduction 
 
@@ -128,7 +128,7 @@ pred_global = fit_oversampled_model(X_train_svd, X_test_svd, y_train, method="gl
 
 ### Results
 
-Using the cleaned dataset [`cleaned_animes.csv`](../data_and_cleaning/cleaned_animes.csv) from the past checkpoint, we were able to compare SMOTE and global gaussian oversampling on the data. Both SMOTE and global gaussian oversampling improved the macro f1 score while decreasing the Micro F1 score, but global oversampling was an improvement over SMOTE in both scores. 
+Using the cleaned dataset [`cleaned_animes.csv`](data_and_cleaning/cleaned_animes.csv) from the past checkpoint, we were able to compare SMOTE and global gaussian oversampling on the data. Both SMOTE and global gaussian oversampling improved the macro f1 score while decreasing the Micro F1 score, but global oversampling was an improvement over SMOTE in both scores. 
 
 ### Performance
 | Method  | Macro F1 | Micro F1
@@ -138,7 +138,7 @@ Using the cleaned dataset [`cleaned_animes.csv`](../data_and_cleaning/cleaned_an
 | Global Gaussian Oversampling      | 0.297903     | 0.35897
 
 
-The code can be found in [`global_guass_sample/classifying.ipynb`](global_guass_sample/classifying.ipynb). The functions of note are ```fit_oversampled_model``` and ```global_oversample```. 
+The code can be found in [`classifying.ipynb`](initial_GGOS/classifying.ipynb). The functions of note are ```fit_oversampled_model``` and ```global_oversample```. 
 
 ## Next Steps
 
@@ -156,7 +156,7 @@ The multi-label aspect of the data is also something we are considering further.
 
 The data was obtained from https://www.kaggle.com/datasets/battos/myanimelist-animes. We cleaned the data by removing duplicates and missing synopses. See the cleaned dataset at  [`cleaned_animes.csv`](data_and_cleaning/cleaned_animes.csv). 
 
-Regarding cleaning and preprocessing, which was done in [`cleaning.ipynb`](cleaning.ipynb), we care mainly about the ```title_english```, ```synopsis```, and ```genres``` fields, so we selected those. We removed any rows with null values for ```synopsis``` and ```genres```.
+Regarding cleaning and preprocessing, which was done in [`cleaning.ipynb`](data_and_cleaning/cleaning.ipynb), we care mainly about the ```title_english```, ```synopsis```, and ```genres``` fields, so we selected those. We removed any rows with null values for ```synopsis``` and ```genres```.
 
 ### Evaluation plan
 
